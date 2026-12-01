@@ -1,0 +1,141 @@
+% Include the compiled PDF with \includegraphics[width=\textwidth]{...}.
+% The native width is 159.2 mm: A4 minus the statement's two 1-inch margins.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times,amssymb}
+\usetikzlibrary{arrows.meta}
+\input{food-icons.tex}
+
+\definecolor{dayborder}{HTML}{A7B1B5}
+\definecolor{fridgewall}{HTML}{C6D9DE}
+\definecolor{fridgeinside}{HTML}{E9EEF0}
+\definecolor{fridgedoor}{HTML}{B7CDD4}
+\definecolor{fridgeedge}{HTML}{81979F}
+\definecolor{fridgetop}{HTML}{DCE7EA}
+\definecolor{bottleglass}{HTML}{D6E7EF}
+
+\tikzset{
+  fridge label/.style={
+    fill=fridgeinside, rounded corners=.6pt,
+    inner xsep=.5pt, inner ysep=.5pt, xshift=-.02cm,
+  },
+  pics/fridge/.style={code={
+    % Front view from slightly above: the top is visible, but no side faces.
+    \draw[fill=fridgetop, draw=fridgeedge]
+      (-.58,.38) -- (-.53,.51) -- (.53,.51) -- (.58,.38) -- cycle;
+    \draw[fill=fridgewall, draw=fridgeedge, rounded corners=.8pt]
+      (-.58,-.38) rectangle (.58,.38);
+    \draw[fill=fridgeinside, draw=fridgeedge, line width=.3pt]
+      (-.50,-.30) rectangle (.50,.30);
+    % The shelf's top recedes at the same angle as the cabinet top.
+    \fill[fridgeedge]
+      (-.50,-.145) -- (-.45,-.015) -- (.45,-.015) -- (.50,-.145) -- cycle;
+    \fill[fridgeedge] (-.50,-.17) rectangle (.50,-.145);
+    % An almost edge-on open door, with separate top and thickness faces.
+    \draw[fill=fridgeinside, draw=fridgeedge]
+      (.58,.38) -- (.70,.22) -- (.70,-.54) -- (.58,-.38) -- cycle;
+    \draw[fill=fridgetop, draw=fridgeedge]
+      (.58,.38) -- (.62,.40) -- (.74,.24) -- (.70,.22) -- cycle;
+    \draw[fill=fridgedoor, draw=fridgeedge]
+      (.70,.22) -- (.74,.24) -- (.74,-.52) -- (.70,-.54) -- cycle;
+    % A small door pocket, with a glass bottle about two-thirds full of milk.
+    \draw[fill=fridgeinside, draw=fridgeedge, line width=.3pt]
+      (.60,-.05) -- (.69,-.17) -- (.60,-.21) -- (.51,-.09) -- cycle;
+    \def\milkbottle{(.56,-.25) -- (.67,-.25) -- (.67,-.025)
+      -- (.64,.015) -- (.64,.06) -- (.59,.06) -- (.59,.015)
+      -- (.56,-.025) -- cycle}
+    \fill[bottleglass, rounded corners=.3pt] \milkbottle;
+    \begin{scope}
+      \clip[rounded corners=.3pt] \milkbottle;
+      \fill[white!95!bottleglass] (.55,-.26) rectangle (.68,-.04);
+      \draw[fridgeedge, line width=.2pt] (.55,-.04) -- (.68,-.04);
+    \end{scope}
+    \draw[fridgeedge, line width=.25pt, rounded corners=.3pt] \milkbottle;
+    \draw[fridgeedge, line width=.35pt] (.59,.06) -- (.64,.06);
+    % The pocket's front conceals the base of the bottle.
+    \draw[fill=fridgewall, draw=fridgeedge, line width=.3pt]
+      (.51,-.09) -- (.60,-.21) -- (.60,-.31) -- (.51,-.19) -- cycle;
+    \draw[fill=fridgedoor, draw=fridgeedge, line width=.3pt]
+      (.60,-.21) -- (.69,-.17) -- (.69,-.27) -- (.60,-.31) -- cycle;
+  }},
+}
+
+% A dish and its remaining shelf life, positioned relative to a fridge centre.
+\newcommand{\dish}[5][]{%
+  \pic[scale=.25, transform shape] at (#2-.10,#3) {#5};
+  \node[anchor=west, inner sep=0pt, #1] at (#2+.32,#3) {$#4$};
+}
+
+% Pack the available outside dishes from the top, without leaving empty rows.
+\newcommand{\outside}[2]{%
+  \foreach \life/\food [count=\row from 0] in {#2} {
+    \dish{#1}{1.37-.47*\row}{\life}{\food}
+  }
+}
+
+\newcommand{\daybox}[1]{%
+  \draw[dayborder, rounded corners=2pt] (0,.02) rectangle (3.67,2.78);
+  \pic at (.71,2.20) {fridge};
+  \pic at (2.83,2.20) {fridge};
+  \node[font=\fontsize{8}{9}\selectfont] at (1.835,.23) {Day $#1$};
+  \node at (1.835,1.40) {$\leadsto$};
+}
+
+% The optional start height leaves a gap beneath the last outside dish.
+\newcommand{\eat}[3][1.05]{%
+  \draw[-{Stealth[length=1.2mm,width=1mm]}] (2.83,#1) -- (2.83,-.22);
+  \node[anchor=east, inner sep=0pt] at (2.43,-.44) {Eat};
+  \pic[scale=.21, transform shape] at (2.83,-.44) {#3};
+  \node[anchor=west, inner sep=0pt] at (3.19,-.44) {$#2$};
+}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm, line width=.45pt, line join=round,
+  font=\fontsize{9}{10}\selectfont,
+]
+  % Four equal day boxes, with only 4 mm between them.
+  \foreach \day in {0,1,2,3} {
+    \begin{scope}[shift={({4.07*\day},0)}]
+      \daybox{\day}
+    \end{scope}
+  }
+  \foreach \day in {0,1,2} {
+    \node at ({4.07*\day+3.87},1.40) {$\leadsto$};
+  }
+
+  % Day 0: initially everything is outside; refrigerating lasagna doubles 1 to 2.
+  \outside{.71}{1/lasagna,1/pizza,3/curry}
+  \dish[fridge label]{2.83}{2.20}{2}{lasagna}
+  \outside{2.83}{1/pizza,3/curry}
+
+  % Day 1: all shelf lives decrease by 1; no rearrangement; eat the pizza.
+  \begin{scope}[xshift=4.07cm]
+    \dish[fridge label]{.71}{2.20}{1}{lasagna}
+    \outside{.71}{0/pizza,2/curry}
+    \dish[fridge label]{2.83}{2.20}{1}{lasagna}
+    \outside{2.83}{0/pizza,2/curry}
+    \eat[.58]{0}{pizza}
+  \end{scope}
+
+  % Day 2: remove lasagna (0/2 = 0), refrigerate curry (1*2 = 2), eat lasagna.
+  \begin{scope}[xshift=8.14cm]
+    \dish[fridge label]{.71}{2.20}{0}{lasagna}
+    \outside{.71}{1/curry}
+    \dish[fridge label]{2.83}{2.20}{2}{curry}
+    \outside{2.83}{0/lasagna}
+    \eat{0}{lasagna}
+  \end{scope}
+
+  % Day 3: remove curry (1/2 = 0.5), then eat it.
+  \begin{scope}[xshift=12.21cm]
+    \dish[fridge label]{.71}{2.20}{1}{curry}
+    \outside{2.83}{0.5/curry}
+    \eat{0.5}{curry}
+  \end{scope}
+
+  % Tight, fixed canvas: no page margins, headers, or caption in the PDF.
+  \pgfresetboundingbox
+  \path[use as bounding box] (-.02,-.65) rectangle (15.90,2.80);
+\end{tikzpicture}
+\end{document}

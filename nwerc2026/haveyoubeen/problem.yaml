@@ -1,0 +1,13 @@
+# Specification: https://icpc.io/problem-package-format/spec/2025-09.html
+name: Have You Been To Baden-Württemberg?
+source: Northwestern Europe Regional Contest (NWERC) 2026
+license: cc by-sa
+# uuid added by BAPCtools
+uuid: "8ee7605a-c78b-8e2f-2b65-86329daaac51"
+
+limits:
+  time_multiplier: 2.0
+  time_safety_margin: 1.5
+validation: default
+author: Tobias Röhr
+source_url: https://2026.nwerc.eu

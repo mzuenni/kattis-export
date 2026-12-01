@@ -1,0 +1,46 @@
+\problemname{Have You Been To Baden-Württemberg?}
+\newcommand{\name}{Helene}
+
+\illustration{0.3}{illustration}{
+    Stickers on a pole in Thailand.
+    % The username actually includes the period at the end. XD
+    Original CC BY 4.0 by~Chainwit.\ on \href{https://commons.wikimedia.org/wiki/File:\%E2\%80\%9ENett_hier\%E2\%80\%9C-Aufkleber_in_Chiang_Mai,_Thailand_(2026)_-_Bild_02.jpg}{Wikimedia Commons},
+    modified~with~ChatGPT
+}
+
+As a true Baden-Württemberg resident, \name{} brings her stash of ``Nett hier. Aber waren Sie schon mal in Baden-Württemberg?''\footnote{Translation: ``Not bad. But have you ever been to Baden-Württemberg?''} stickers everywhere she goes.
+Invented for a marketing campaign in 1999, the stickers can be found all over the world by now.
+There is even a subreddit full of photos showing them in different locations and a website with an interactive map that tries to track every sticker in existence!
+\name{} is proud to say that she is doing her part.
+
+However, the stickers are so widespread that she often finds one already stuck where she wants to place hers.
+Today, she was even more surprised to also find multiple NWERC stickers from Karlsruhe placed in a row below a Baden-Württemberg sticker.
+There must have been NWERC participants here before her, but with the stickers overlapping so much, it is hard to tell how many.
+Before she adds her own sticker, she wants to work out the minimum number of NWERC stickers that must have been placed there.
+
+\begin{figure}[!h]
+	\centering
+	\makebox[0.5\textwidth]{\includegraphics[height=0.95cm]{sample1}}\hfill
+	\makebox[0.5\textwidth]{\includegraphics[height=1cm]{sample2}}\\
+ 	\makebox[0.5\textwidth]{\includegraphics[height=1cm]{sample3}}\hfill
+	\makebox[0.5\textwidth]{\includegraphics[height=1cm]{sample4}}
+	\caption{
+		Visualization of all four samples.
+		In the images, you can use the balloons to figure out where the stickers are placed.
+	}
+  \label{fig:stickers}
+\end{figure}
+
+\begin{Input}
+	The input consists of:
+	\begin{itemize}
+		\item One line with a string $s$ ($5\leq |s|\leq 2\cdot10^5$), the visible characters.
+	\end{itemize}
+ 	The string only consists of the characters `\texttt{N}', `\texttt{W}', `\texttt{E}', `\texttt{R}', and `\texttt{C}'.
+	It is guaranteed that the given string can be constructed by placing overlapping ``\texttt{NWERC}'' stickers on an empty wall.
+\end{Input}
+
+\begin{Output}
+ 	Output the minimum number of stickers that must have been placed.
+	Note that this must be achieved solely by placing ``\texttt{NWERC}'' stickers.
+\end{Output}

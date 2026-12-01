@@ -1,0 +1,4 @@
+STRING("Anna") NEWLINE
+REGEX("[a-z]+", s) NEWLINE
+ASSERT(STRLEN(s) <= 100000)
+EOF

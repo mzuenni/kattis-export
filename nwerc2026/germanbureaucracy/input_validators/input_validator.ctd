@@ -1,0 +1,9 @@
+INT(3, 1000, h) SPACE INT(3, 1000, w) NEWLINE
+SET(water = 0)
+REP(h)
+	REGEX("#*", land) REGEX("[#.]*", rest) NEWLINE
+	ASSERT(STRLEN(land) + STRLEN(rest) == w)
+	SET(water = water + STRLEN(rest))
+END
+ASSERT(water > 0)
+EOF

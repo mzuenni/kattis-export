@@ -1,0 +1,6 @@
+INT(2, 600, n) SPACE INT(1, 600, k) NEWLINE
+REPI(i, n-1, SPACE)
+	INT(1, i+1, p[i])
+END
+NEWLINE
+EOF

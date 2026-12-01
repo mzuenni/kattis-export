@@ -1,0 +1,24 @@
+\problemname{Assembling Primes}
+
+\illustration{0.3}{primes.jpg}{Assembling primes using plastic tiles.\vspace{-1cm}}
+You are given a set $S$ of digits.
+Find out whether there exists a prime number $p$ such that the set of digits occurring in the decimal representation of $p$ (with no leading zeros) is exactly $S$.
+Note that you may use the digits of $S$ multiple times, as long as you use each digit at least once.
+
+\begin{Input}
+  The input consists of:
+  \begin{itemize}
+    \item One line with an integer $n$ ($1 \le n \le 10$), the number of digits in $S$.
+	\item One line with $n$ integers $s_1, \ldots, s_n$ ($0 \le s_i \le 9$), so that $S = \{ s_1, \ldots, s_n \}$.
+		The $s_i$ are in strictly increasing order.
+  \end{itemize}
+\end{Input}
+
+\begin{Output}
+  If a prime number $p$ ($2 \le p \le 10^{18}$) using the given set of digits exists, output such a prime number.
+  Otherwise, output ``\texttt{impossible}''.
+  
+  It can be proven that if any prime number using the given set of digits exists, then such a prime number exists within these bounds.
+
+  If there are multiple valid solutions, you may output any one of them.
+\end{Output}

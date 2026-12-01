@@ -1,0 +1,1 @@
+print(len(set(i-"NWERC".index(c) for i, c in enumerate(input()))))

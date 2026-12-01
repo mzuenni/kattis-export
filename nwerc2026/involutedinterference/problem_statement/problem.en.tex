@@ -1,0 +1,98 @@
+\problemname{Involuted Interference}
+
+\illustration{0.17}{antenna.jpg}{
+    Antenna on a rooftop.\\
+    Public Domain by Fosnez on \href{https://commons.wikimedia.org/wiki/File\%3AWIFI_Amp_Setup.JPG}{Wikimedia Commons}
+}
+
+\newcommand{\maxbits}{250}
+\newcommand{\windowsize}{2026}
+
+Alice and Bob have built a DIY communication system with antennas and receiving dishes.
+They use their own \emph{Novel Wondrous Exquisite Radio Communication} protocol to send messages.
+To demonstrate to the sceptical Carol how incredibly useful their creation is, they both intend to send her a message.
+
+At the start of every second, Alice and Bob can each either send a pulse representing a \texttt{1} bit
+or send nothing, representing a \texttt{0} bit.
+The receiving dish unfortunately cannot handle more than one pulse at the same time,
+so when Carol receives a pulse,
+she only knows that at least one of Alice or Bob sent a pulse,
+but not who or if both sent one.
+
+Additionally, all of them live in different time zones, and since time zones are too difficult to handle,
+Alice and Bob will just each pick a message, and then send this message on repeat.
+
+Carol will listen for $\windowsize$ contiguous bits in a time frame
+where both Alice and Bob are sending their respective messages.
+Before Alice and Bob can demonstrate their wondrous creation to Carol,
+they need a program to reconstruct the original messages from this information.
+
+More formally, this problem consists of three passes.
+In the first pass, you receive a bitstring $a$, the message Alice has to transmit,
+and have to output a bitstring $s_a$, the sequence of bits she sends on repeat.
+In the second pass, you receive a bitstring $b$, the message Bob has to transmit,
+and have to output a bitstring $s_b$, the sequence of bits he sends on repeat.
+
+In the third and final pass the input is obtained in the following way:
+first, a substring\footnote{A substring of a string $s$ is a contiguous sequence of characters of $s$.}
+$s_a'$ of length $\windowsize$ is taken from $s_a + s_a + \cdots$,
+the infinite concatenation of $s_a$.
+Then, a substring $s_b'$ of length $\windowsize$ is taken from $s_b + s_b + \cdots$.
+The input bitstring $s := s_a' \mid s_b'$ is the bitwise OR of $s_a'$ and $s_b'$.
+You are given this bitstring $s$ and have to output the original bitstrings $a$ and $b$.
+
+\begin{Input}
+    The input consists of:
+    \begin{itemize}
+        \item One line with ``\texttt{Alice}'', ``\texttt{Bob}'', or ``\texttt{Carol}'', representing pass $1$, $2$, and $3$ respectively.
+        \item One line depending on the pass:
+        \begin{itemize}
+            \item \textbf{Pass 1:} A bitstring $a$ ($1 \leq |a| \leq \maxbits$), the message Alice wants to transmit.
+            \item \textbf{Pass 2:} A bitstring $b$ ($1 \leq |b| \leq \maxbits$), the message Bob wants to transmit.
+            \item \textbf{Pass 3:} A bitstring $s$ of length exactly $\windowsize$.
+        \end{itemize}
+    \end{itemize}
+
+    A bitstring is a string consisting of only `\texttt{0}' and `\texttt{1}'.
+
+    The inputs of the first and second pass are determined before the first pass.
+    The bitstring $s$ in the third pass might be chosen adaptively and adversarially
+    depending on your outputs $s_a$ and $s_b$ from the first two passes.
+
+    This is a multi-pass problem.
+    Your program will be invoked three separate times per test case.
+    Each test case is judged independently, without using information from other test cases.
+
+    A testing tool is provided to help you develop your solution.
+\end{Input}
+
+\begin{Output}
+    \begin{itemize}
+        \item \textbf{Pass 1:} Output a bitstring $s_a$ ($1 \leq |s_a| \leq \windowsize$) that encodes $a$.
+        \item \textbf{Pass 2:} Output a bitstring $s_b$ ($1 \leq |s_b| \leq \windowsize$) that encodes $b$.
+        \item \textbf{Pass 3:} Output the two original bitstrings $a$ and $b$ in that order.
+    \end{itemize}
+\end{Output}
+
+\nextsample
+In this sample, the output strings $s_a$ and $s_b$ from the first two passes are
+\texttt{01010101} and \texttt{111000111000}.
+
+When producing the input for the third pass, we have taken $s_a' = \texttt{0101010101010101\ldots}$
+and $s_b' = \texttt{111000111000111000\ldots}$.
+
+Note that for example $s_a' = $ \texttt{10101010\ldots} and/or $s_b' = $ \texttt{1000111000111\ldots} would also have been valid.
+
+The input string $s$ for the third pass is then calculated as follows:
+
+\[
+\begin{array}{rcl}
+s_a' &=& 0\;1\;0\;1\;0\;1\;0\;1\;0\;1\;0\;1\;0\;1\;0\;1\;0\;1\;0\;1\;0\;1\;0\;1\ldots\\
+s_b' &=& 1\;1\;1\;0\;0\;0\;1\;1\;1\;0\;0\;0\;1\;1\;1\;0\;0\;0\;1\;1\;1\;0\;0\;0\ldots\\
+\hline
+s = s_a'~|~s_b' &=& 1\;1\;1\;1\;0\;1\;1\;1\;1\;1\;0\;1\;1\;1\;1\;1\;0\;1\;1\;1\;1\;1\;0\;1\ldots
+\end{array}
+\quad (\text{bitwise OR})
+\]
+
+Its actual length is $2026$ and it keeps cycling through the above $24$ bits.

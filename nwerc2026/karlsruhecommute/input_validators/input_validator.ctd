@@ -1,0 +1,18 @@
+INT(2, 10^5, n) SPACE
+INT(1, 10^4, m) SPACE
+INT(1, 10^3, k) NEWLINE
+
+SET(total=0)
+REP(m)
+	INT(2, n, s)
+	SET(total=total+s)
+	REPI(i, s)
+		SPACE
+		INT(1, n, v[i])
+	END
+	NEWLINE
+	ASSERT(UNIQUE(v))
+	UNSET(v)
+END
+ASSERT(total<=500000)
+EOF

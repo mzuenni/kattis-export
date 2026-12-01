@@ -1,0 +1,7 @@
+INT(2, 150000, n) NEWLINE
+REPI(i, n)
+	INT(1, 10^9, x[i]) SPACE
+	INT(1, 10^9, v[i]) NEWLINE
+END
+ASSERT(UNIQUE(x))
+EOF

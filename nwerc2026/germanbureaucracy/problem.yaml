@@ -1,0 +1,13 @@
+# Specification: https://icpc.io/problem-package-format/spec/2025-09.html
+name: German Bureaucracy
+source: Northwestern Europe Regional Contest (NWERC) 2026
+license: cc by-sa
+
+uuid: "8ee7605a-8308-8dfd-1a4f-ea63070421c7"
+
+limits:
+  time_multiplier: 2.0
+  time_safety_margin: 1.5
+validation: custom
+author: Nils Gustafsson
+source_url: https://2026.nwerc.eu

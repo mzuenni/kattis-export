@@ -1,0 +1,70 @@
+\problemname{Karlsruhe Commute}
+
+\illustration{0.3}{stadtbahn.jpg}{
+    \emph{Stadtbahn} station Durlacher Tor/KIT-Campus Süd, close~to the contest hall.
+}
+% Photo by Wendy Yi.
+
+% optionally define variables/limits for this problem
+\newcommand{\maxn}{10^5}
+\newcommand{\maxm}{10\,000}
+\newcommand{\maxk}{1000}
+\newcommand{\maxtotals}{5 \cdot 10^5}
+
+After a long day at work, you are travelling home using the Karlsruhe \emph{Stadtbahn}:
+a network of tram-train lines connecting the different parts of the city and the surrounding countryside.
+Being very sleepy, you immediately fall asleep when embarking on a carriage.
+You wake up every $k$ stops, giving you the opportunity to switch to any train line that stops at the same station,
+in either direction.
+If you stay on your current train,
+you fall asleep again after the train leaves that station.
+% Note that "terminating stop" would be a better fit if a line could stop at the same station multiple times before reversing.
+After a train has reached one of the two terminating stations of a train line, it immediately reverses and starts
+going the other direction.
+After you exit a train, you stay awake until you enter the next train.
+
+Given the map of the Karlsruhe \emph{Stadtbahn},
+determine whether you can get from work (station $1$) to your home (station $n$) while being this sleepy.
+Note that you must be awake at station $n$ to exit the train there.
+
+\begin{Input}
+    The input consists of:
+    \begin{itemize}
+        \item One line with three integers $n$, $m$, and $k$
+            ($2\leq n\leq \maxn$, $1\leq m\leq \maxm$, $1\leq k\leq \maxk$),
+            the number of train stations, the number of train lines,
+            and how often you wake up.
+        \item $m$ lines (one for each train line),
+            each with an integer $s$ ($2\leq s\leq n$), the number of stations where this line stops,
+            followed by $s$ pairwise distinct integers $v_1, \dots, v_s$ ($1\leq v_j\leq n$ for each $j$),
+            the stations on that line, in order.
+    \end{itemize}
+    The total number of stops across all lines is at most $\maxtotals$.
+
+    The train network is not necessarily connected.
+\end{Input}
+
+\begin{Output}
+    If it is possible to reach station $n$ from station $1$ even though you are sleepy, output ``\texttt{possible}''.
+    Otherwise, output ``\texttt{impossible}''.
+\end{Output}
+
+\section*{Sample Explanations}
+%\nextsample
+In the first sample, you can never reach the second train line,
+because you only ever wake up at stations $1$, $4$, and $7$.
+
+%\nextsample
+%\nopagebreak
+In the second sample, you can eventually reach any station on any line.
+To get home, you take the first line and wake up at station $4$,
+and then wake up at station $5$ after the train reverses its direction.
+There, you can switch to line $2$ in the direction of your home, fall asleep, and wake up at station $10$, arriving at home.
+
+%\nextsample
+In the third sample, you wake up at every stop on the first line,
+but because there is no connection from the first line to the third line, you can never arrive home.
+
+%\nextsample
+In the fourth sample, you can switch to the third line at station $3$ and then to the second line at station $13$ to arrive home.
+You can never reach the fourth line. Only stations $1$, $3$, $5$, $11$, $13$, and $15$ are reachable, while the other nine stations are not.

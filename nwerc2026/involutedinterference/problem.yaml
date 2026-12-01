@@ -1,0 +1,13 @@
+# Specification: https://icpc.io/problem-package-format/spec/2025-09.html
+name: Involuted Interference
+uuid: 8ee7605a-cac2-80a9-31e9-145bbc5bc393
+source: Northwestern Europe Regional Contest (NWERC) 2026
+license: cc by-sa
+
+limits:
+  validation_passes: 3
+  time_multiplier: 2.0
+  time_safety_margin: 1.5
+validation: custom multi-pass
+author: Lucas Schwebler
+source_url: https://2026.nwerc.eu

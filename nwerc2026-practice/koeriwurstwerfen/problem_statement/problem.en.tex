@@ -1,0 +1,59 @@
+\problemname{[kœri]wurstwerfen}
+
+%\illustration{0.3}{koeriwurst.jpg}{
+%    CC BY-SA 3.0 by Rainer Zenz on \href{https://commons.wikimedia.org/wiki/File:Currywurst-1.jpg}{Wikimedia Commons}
+%}
+\illustration{0.29}{koeriwurst.png}{
+    CC BY-SA 4.0 by Bubutine on \href{https://commons.wikimedia.org/wiki/File:Curry_Wurst.png}{Wikimedia Commons}
+}
+
+% optionally define variables/limits for this problem
+\newcommand{\maxt}{10^{15}}
+\newcommand{\name}{Conni}
+
+Cafeteria food is often lacking in both quality and taste, but the [kœri]werk in Karlsruhe never lets anyone down.
+They offer vegan [kœri]wurst and fries, and one can choose between six spice mixes for the sauce.
+
+For \name{} and her friends, every day is [kœri]wurst day.
+Today, \name{} has already got her food, while her friends are still queueing.
+Waiting for her friends, \name{} is increasingly bored, and she starts throwing pieces of her [kœri]wurst into the air to catch with her mouth.
+Her throws are getting higher and higher until one piece hits the ceiling and gets stuck there.
+Oopsie.
+
+Now, she wants to work out for how long the [kœri]wurst can be airborne without getting stuck to the ceiling.
+For simplicity, \name{} assumes that she throws the [kœri]wurst upwards from a height of $1\,\textrm{m}$ (the height of her hand) and that it is airborne until she catches it with her mouth, also at a height of $1\,\textrm{m}$.
+If a [kœri]wurst takes $t$ seconds to reach the apex of its trajectory, then the height difference in metres between its release point and the apex is given by
+\begin{equation*}
+    s(t) = \frac{1}{2}gt^2.
+\end{equation*}
+Assume that the gravitational constant $g$ is $9.81\,\textrm{m}/\textrm{s}^2$ and ignore atmospheric drag.
+
+Also note that by symmetry the [kœri]wurst spends the same amount of time moving upwards as it does moving downwards.
+Given the height of the ceiling, how long can the [kœri]wurst stay in the air?
+
+The [kœri]wurst will only get stuck to the ceiling if it still has positive vertical velocity when reaching the height of the ceiling.
+If the apex of the [kœri]wurst's trajectory is exactly at the height of the ceiling, then it will just graze the ceiling without getting stuck.
+
+% Original, inverted problem statement below:
+
+% At the National Wurst Expertise \& Recreation Community,
+% there is an annual event in which contestants throw a [kœri]wurst as high up as possible.
+% The contestants can throw so high, that the jury has no reliable way to measure the highest point that the [kœri]wurst reaches.
+% Instead, they measure the time that the [kœri]wurst has been airborne and derive the altitude from that.
+
+% Assume that gravity is a constant $9.81\,\textrm{m}/\textrm{s}^2$ all the way and ignore atmospheric drag.
+
+% The [kœri]wurst is thrown upwards from a altitude of $0\,\textrm{m}$ and is airborne until it reaches a altitude of $0\,\textrm{m}$.
+
+\begin{Input}
+    The input consists of:
+    \begin{itemize}
+        \item One line with an integer $h$ ($2\leq h\leq \maxt$), the height of the ceiling in metres.
+    \end{itemize}
+\end{Input}
+
+\begin{Output}
+    Output the maximum time in seconds that a [kœri]wurst can be airborne without getting stuck to the ceiling.
+
+    Your answer should have an absolute or relative error of at most $10^{-6}$.
+\end{Output}

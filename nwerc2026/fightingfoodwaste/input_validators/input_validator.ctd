@@ -1,0 +1,8 @@
+INT(1, 2*10^5, n) SPACE INT(1, 2*10^5, k)
+NEWLINE
+REPI(i, n, SPACE)
+  INT(1,10^6, d)
+END
+NEWLINE
+EOF
+

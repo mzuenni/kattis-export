@@ -1,0 +1,68 @@
+\problemname{Bicryption}
+
+\illustration{0.34}{Enigma.jpg}{
+    The enigma, an encryption machine that solves this problem.
+    CC~BY~2.0 by William Warby on \href{https://commons.wikimedia.org/wiki/File:Enigma_(20967055154).jpg}{Wikimedia Commons}
+}
+
+\newcommand{\maxn}{10^5}
+
+After AKing\footnote{An alternative term for fully solving a problemset.} the practice session,
+the team Alternative Better Encryption are discussing the solutions to the problems.
+In particular, they were underwhelmed to see yet another multi-pass problem themed around encryption.
+
+Instead of the boring encryption protocol of that problem, 
+they invent an alternative and better encryption for secure communication to use in the contest tomorrow.
+They are calling this their \emph{Newer Well-Encrypted Robust Communication}.
+
+Anna and Ben each encrypt a word to send to Charlotte to test their new invention.
+These may be two different words.
+To encrypt a word $w$, they use two words $x$ and $y$ of the same length as $w$,
+where the $i$th letters of all three words are pairwise distinct for all $1 \leq i \leq |w|$.
+Charlotte then receives two words $x'$ and $y'$, which are
+either the two encrypted words from Anna or those from Ben.
+These words may be out of order,
+that is, she only knows that either $x' = x$ and $y' = y$, or $x' = y$ and $y' = x$.
+
+Find a strategy for Anna and Ben to encrypt their words such that Charlotte can decrypt the words again.
+Charlotte should also determine who of Anna or Ben sent the word.
+
+\begin{Input}
+    The input consists of:
+    \begin{itemize}
+        \item One line with ``\texttt{Anna}'', ``\texttt{Ben}'', or ``\texttt{Charlotte}'', representing pass $1$, $2$, and $3$ respectively.
+        \item One line, depending on the pass:
+        \begin{itemize}
+            \item \textbf{Pass 1:} A string $w_a$ ($1 \leq |w_a| \leq \maxn$), the word Anna encrypts.
+            \item \textbf{Pass 2:} A string $w_b$ ($1 \leq |w_b| \leq \maxn$), the word Ben encrypts.
+            \item \textbf{Pass 3:} Two strings $x'$ and $y'$ ($1 \leq |x'| = |y'| \leq \maxn$), the encrypted words of either Anna or Ben, in arbitrary order.
+        \end{itemize}
+    \end{itemize}
+
+    All input strings consist of only English lowercase letters.
+
+    % Note that $x'$ and $y'$ might not be in the same order as Anna's or Ben's output in Pass $1$ or $2$.
+
+    The input strings $w_a$ and $w_b$ are fixed before the interaction,
+    the input of Pass $3$ might be chosen adaptively and adversarially depending on your outputs
+    of the first two passes.
+
+    This is a multi-pass problem.
+    Your program will be invoked three separate times per test case.
+
+    A testing tool is provided to help you develop your solution.
+\end{Input}
+
+\begin{Output}
+    \begin{itemize}
+        \item \textbf{Pass 1:} Output two strings $x_a$ and $y_a$ ($|x_a| = |y_a| = |w_a|$) that encode $w_a$.
+        \item \textbf{Pass 2:} Output two strings $x_b$ and $y_b$ ($|x_b| = |y_b| = |w_b|$) that encode $w_b$.
+        \item \textbf{Pass 3:} Output the name of the sender, either ``\texttt{Anna}'' or ``\texttt{Ben}'',
+            and that person's original decrypted word.
+    \end{itemize}
+
+    All output strings, except for the name, must consist exclusively of \textbf{English lowercase letters} and contain no spaces. The name may additionally contain uppercase letters.
+
+    In passes $1$ and $2$, the $i$th letters of $w$, $x$ and $y$ of that pass must all be distinct
+    for $1 \leq i \leq |w|$, that is: $w_i \neq x_i, w_i \neq y_i, x_i \neq y_i$.
+\end{Output}

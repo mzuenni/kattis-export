@@ -1,0 +1,42 @@
+\problemname{German Bureaucracy}
+%lawfull lake?
+
+\newcommand{\NameA}{Justus Aurelius}
+
+\illustration{0.25}{pond.jpg}{
+    The Périseaux pond.
+    CC BY-SA 4.0 by Velvet on \href{https://commons.wikimedia.org/wiki/File:Faches_etang_des_periseaux.jpg}{Wikimedia Commons}
+}
+\NameA{} is the new intern at \emph{Neptune's Water Engineering, Renovation \& Construction} and received his first job from a client.
+The client wants to renovate the old pond in the garden behind her house.
+And even though this is \NameA{}' first job, she gave him complete freedom to redesign the pond, including the option to shrink or split it.
+There is just one constraint: the total area covered by water must be at least $25\%$ of the old water area.
+
+Armed with a $h \times w$ grid map of the garden and full of creative ideas, \NameA{} starts his work.
+But soon he encounters the good old German bureaucracy\dots{}
+Now he is lost in a jungle of German laws and legal provisions.
+
+The following two provisions are causing \NameA{} the biggest headache:
+\begin{itemize}
+	\item[\S] 67 (1) The creation of new water cells is prohibited in residential areas in order to preserve land cells.
+	\item[\S] 67 (3) a. To prevent erosion, no cell of land may share more than one side with cells containing water.
+	%	be adjacent to water in more than one direction (north, east, south, west).
+\end{itemize}
+Being the helpful senior advisor you are, you will help \NameA{} with his first project.
+Propose a new layout for the pond, to allow \NameA{} to focus on the creative aspects of the renovation.
+
+\begin{Input}
+	The input consists of:
+	\begin{itemize}
+		\item One line with two integers $h$ and $w$ ($3\leq h, w\leq 1000$), the height and width of the map describing the garden.
+		\item $h$ lines with $w$ characters, each character being either `\texttt{\#}' or `\texttt{.}', representing a land cell or a water cell, respectively.
+	\end{itemize}
+	At least one cell is a water cell.
+\end{Input}
+
+\begin{Output}
+	Output a copy of the map where some water cells have been replaced by land cells such that all constraints are fulfilled.
+	It can be proven that this is always possible.
+
+	If there are multiple valid solutions, you may output any one of them.
+\end{Output}

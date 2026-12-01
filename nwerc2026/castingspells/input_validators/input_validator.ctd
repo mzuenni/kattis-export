@@ -1,0 +1,18 @@
+INT(1, 150000, n) SPACE INT(1, 18, s) NEWLINE
+REPI(i, s, SPACE)
+	REGEX("[A-Z][a-z]*", spell[i])
+END
+NEWLINE
+ASSERT(UNIQUE(spell))
+REP(n)
+	INT(0, s, si)
+	REPI(j, si)
+		SPACE
+		REGEX("[A-Z][a-z]*", spellinline[j])
+		ASSERT(INARRAY(spellinline[j], spell))
+	END
+	ASSERT(UNIQUE(spellinline))
+	NEWLINE
+	UNSET(spellinline)
+END
+EOF

@@ -1,0 +1,111 @@
+% Reusable TikZ pictures: \pic {lasagna}; \pic {pizza}; \pic {curry};
+% All artwork consists of TikZ primitives; no external assets are used.
+\definecolor{plate}{HTML}{DCE6EC}
+\definecolor{plateinner}{HTML}{C7D7E0}
+\definecolor{plateedge}{HTML}{7C929E}
+\definecolor{pastayellow}{HTML}{F2C85B}
+\definecolor{pastaside}{HTML}{DEAF43}
+\definecolor{tomatored}{HTML}{C94B3C}
+\definecolor{foodedge}{HTML}{8D652D}
+\definecolor{ricewhite}{HTML}{FFF9E9}
+\definecolor{curryorange}{HTML}{E89A42}
+\definecolor{vegetablegreen}{HTML}{578C45}
+\definecolor{vegetablepurple}{HTML}{865584}
+
+\tikzset{
+  pics/basil/.style={code={
+    \fill[vegetablegreen]
+      (0,0) .. controls (.08,.13) and (.27,.13) .. (.36,0)
+      .. controls (.27,-.13) and (.08,-.13) .. (0,0) -- cycle;
+    \draw[vegetablegreen!65!black, line width=.25pt] (.04,0) -- (.30,0);
+  }},
+  pics/plate/.style args={#1}{code={
+    % #1 is the bowl depth; zero gives a shallow plate.
+    % The circles are viewed from about 25 degrees above the table.
+    \ifdim #1pt>0pt
+      % The bowl continues down from the inner rim, beneath the wide lip.
+      \draw[fill=plateinner, draw=plateedge]
+        (-1.08,0) .. controls (-1.03,-.40) and (-.71,-.4536-#1)
+        .. (-.40,-.4536-#1) -- (.40,-.4536-#1)
+        .. controls (.71,-.4536-#1) and (1.03,-.40) .. (1.08,0) -- cycle;
+    \fi
+    \draw[fill=plate, draw=plateedge] (0,0) ellipse (1.45 and .609);
+    \ifdim #1pt>0pt
+      \draw[fill=plateinner, draw=plateedge] (0,0) ellipse (1.08 and .4536);
+    \else
+      \draw[fill=plateinner, draw=plateedge] (0,0) ellipse (1.22 and .5124);
+    \fi
+  }},
+  pics/lasagna/.style={code={
+    \pic {plate=0};
+    \fill[pastayellow] (-.82,-.27) rectangle (.43,.49);
+    \fill[pastaside] (.43,-.27) -- (.84,-.03) -- (.84,.73) -- (.43,.49) -- cycle;
+    \foreach \y in {-.12,.12,.36} {
+      \fill[tomatored] (-.82,\y) rectangle (.43,\y+.10);
+      \fill[tomatored] (.43,\y) -- (.84,\y+.24)
+        -- (.84,\y+.34) -- (.43,\y+.10) -- cycle;
+    }
+    \draw[foodedge] (-.82,-.27) rectangle (.43,.49);
+    \draw[foodedge] (.43,-.27) -- (.84,-.03) -- (.84,.73) -- (.43,.49);
+    \draw[fill=pastayellow, draw=foodedge]
+      (-.82,.49) -- (.43,.49) -- (.84,.73) -- (-.41,.73) -- cycle;
+    \begin{scope}[shift={(0,.58)}, yscale=.45]
+      \pic[rotate=150, scale=.9] {basil};
+      \pic[rotate=25, scale=.9] {basil};
+    \end{scope}
+  }},
+  pics/pizza/.style={code={
+    \pic {plate=0};
+    % The crust rests on the back rim, lifting the slice slightly.
+    \begin{scope}[shift={(-.10,-.25)}, yscale=.50, rotate=-20]
+      % Only the curved edge has crust; the red filling reaches both cuts.
+      \fill[pastayellow]
+        (0,0) -- (67.5:1.85) arc (67.5:112.5:1.85) -- cycle;
+      \fill[tomatored]
+        (0,0) -- (67.5:1.63) arc (67.5:112.5:1.63) -- cycle;
+      \draw[foodedge]
+        (0,0) -- (67.5:1.85) arc (67.5:112.5:1.85) -- cycle;
+      \foreach \x/\y/\r in {0/.65/.14, -.18/1.10/.16, .24/1.38/.14} {
+        \fill[ricewhite] (\x,\y) circle (\r);
+      }
+      \pic[rotate=45, scale=.9] at (.08,.90) {basil};
+      \pic[rotate=160, scale=.9] at (-.08,1.30) {basil};
+    \end{scope}
+  }},
+  pics/curry/.style={code={
+    \pic {plate=.22};
+    \begin{scope}[scale=.88]
+      \fill[curryorange] (0,0) ellipse (1.17 and .4914);
+      % A rice mound on the left; small strokes suggest individual grains.
+      \begin{scope}[yscale=.70]
+        \path[fill=ricewhite, draw=plateedge]
+          (-.12,-.60) .. controls (-.40,-.78) and (-.88,-.62) .. (-.97,-.38)
+          .. controls (-1.24,-.24) and (-1.21,.08) .. (-1.02,.19)
+          .. controls (-1.12,.43) and (-.90,.66) .. (-.71,.61)
+          .. controls (-.62,.86) and (-.34,.85) .. (-.24,.65)
+          .. controls (.02,.69) and (.17,.40) .. (.02,.23)
+          .. controls (.21,.04) and (.17,-.18) .. (.03,-.27)
+          .. controls (.13,-.43) and (.05,-.56) .. (-.12,-.60) -- cycle;
+        \foreach \x/\y/\a in {
+          -.55/.68/-25, -.42/.49/35, -.70/.38/-30, -.26/.38/-40,
+          -.90/.25/30, -.61/.17/-40, -.35/.14/25, -.12/.06/-30,
+          -.94/-.08/-35, -.73/-.10/40, -.48/-.10/-20, -.26/-.24/35,
+          -.86/-.32/25, -.64/-.35/-35, -.43/-.38/30, -.10/-.39/-25,
+          -.58/-.54/25, -.29/-.55/-30} {
+          \draw[plateedge, line width=.35pt, line cap=round]
+            [shift={(\x,\y)}, rotate=\a] (-.04,0) -- (.04,0);
+        }
+      \end{scope}
+      \begin{scope}[yscale=.42]
+        \foreach \x/\y/\a in {.38/.55/20, .77/-.12/-15, .21/-.84/30} {
+          \fill[vegetablegreen, shift={(\x,\y)}, rotate=\a]
+            (-.10,-.10) rectangle (.10,.10);
+        }
+        \foreach \x/\y/\a in {.83/.44/-20, .46/-.48/25} {
+          \fill[vegetablepurple, shift={(\x,\y)}, rotate=\a]
+            (-.12,-.08) -- (.10,-.10) -- (.13,.09) -- (-.06,.12) -- cycle;
+        }
+      \end{scope}
+    \end{scope}
+  }},
+}

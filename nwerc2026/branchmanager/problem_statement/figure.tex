@@ -1,0 +1,77 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\usepackage{emoji}
+
+\begin{document}
+\begin{tikzpicture}[
+  scale=0.8, transform shape,
+  v/.style={circle, draw, minimum size=6mm, inner sep=0pt, font=\small},
+  fall/.style={circle, draw=gray, text=gray, dashed, minimum size=6mm, inner sep=0pt, font=\small},
+  new/.style={circle, draw=blue!70!black, fill=blue!10, minimum size=6mm, inner sep=0pt, font=\small},
+  cutedge/.style={red, very thick, dashed},
+  tree/.style={thick},
+  newedge/.style={thick, blue!70!black},
+  ground/.style={brown!60!black, thick},
+  bigarrow/.style={-{Stealth[length=3mm]}, very thick}
+]
+
+%%% Panel 1: before the cut
+\begin{scope}[shift={(0,0)}]
+  \draw[ground] (-2.1,-0.4) -- (1.4,-0.4);
+  \node[v] (a1) at (0,0) {1};
+  \node[v] (a2) at (-1.0,1.4) {2};
+  \node[v] (a3) at (1.0,1.4) {3};
+  \node[v] (a4) at (-1.7,2.8) {4};
+  \node[v] (a5) at (-0.3,2.8) {5};
+  \draw[cutedge] (a1) -- (a2);
+  \draw[tree] (a1) -- (a3);
+  \draw[tree] (a2) -- (a4);
+  \draw[tree] (a2) -- (a5);
+  \node[rotate=90] at (-0.52,0.35) {\emoji{scissors}};
+  % \node[red, font=\small] at (-1.2,0.55) {cut};
+  \node[font=\small] at (-0.35,-0.8) {Before the cut};
+\end{scope}
+
+\draw[bigarrow] (1.7,1.4) -- (2.5,1.4);
+
+%%% Panel 2: the subtree has fallen off
+\begin{scope}[shift={(5.4,0)}]
+  \draw[ground] (-2.8,-0.4) -- (1.6,-0.4);
+  \node[v] (b1) at (0,0) {1};
+  \node[v] (b3) at (1.0,1.4) {3};
+  \draw[tree] (b1) -- (b3);
+  % fallen subtree, lying on the ground
+  \node[fall] (f2) at (-1.2,0.35) {2};
+  \node[fall] (f4) at (-2.2,0.7) {4};
+  \node[fall] (f5) at (-2.2,0.0) {5};
+  \draw[gray, dashed] (f2) -- (f4);
+  \draw[gray, dashed] (f2) -- (f5);
+  % \node[gray, font=\small] at (-1.7,1.4) {fallen off};
+  \node[font=\small] at (-0.6,-0.8) {Right after the cut};
+\end{scope}
+
+\draw[bigarrow] (7.3,1.4) -- (8.1,1.4);
+
+%%% Panel 3: two copies regrow at node 1
+\begin{scope}[shift={(10.8,0)}]
+  \draw[ground] (-2.6,-0.4) -- (2.6,-0.4);
+  \node[v] (c1) at (0,0) {1};
+  \node[v] (c3) at (0,1.4) {3};
+  \node[new] (d2) at (-1.5,1.4) {2};
+  \node[new] (d4) at (-2.1,2.8) {4};
+  \node[new] (d5) at (-0.9,2.8) {5};
+  \node[new] (e2) at (1.5,1.4) {2};
+  \node[new] (e4) at (0.9,2.8) {4};
+  \node[new] (e5) at (2.1,2.8) {5};
+  \draw[tree] (c1) -- (c3);
+  \draw[newedge] (c1) -- (d2);
+  \draw[newedge] (d2) -- (d4);
+  \draw[newedge] (d2) -- (d5);
+  \draw[newedge] (c1) -- (e2);
+  \draw[newedge] (e2) -- (e4);
+  \draw[newedge] (e2) -- (e5);
+  \node[font=\small] at (0,-0.8) {After two copies have regrown};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

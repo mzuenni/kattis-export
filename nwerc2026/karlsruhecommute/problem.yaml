@@ -1,0 +1,12 @@
+# Specification: https://icpc.io/problem-package-format/spec/2025-09.html
+name: Karlsruhe Commute
+uuid: 8ee7605a-6aed-8136-1695-53775c11303c
+source: Northwestern Europe Regional Contest (NWERC) 2026
+license: cc by-sa
+
+limits:
+  time_multiplier: 1.5
+  time_safety_margin: 1.5
+validation: default
+author: Arnoud van der Leer, Maarten Sijm
+source_url: https://2026.nwerc.eu

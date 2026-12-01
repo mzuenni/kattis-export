@@ -1,0 +1,9 @@
+INT(1, 18, n) SPACE
+INT(2, 10^9, w) SPACE
+INT(1, w/2, d) NEWLINE
+
+REPI(i, n, SPACE)
+	INT(1, 10^9, s[i])
+END
+NEWLINE
+EOF

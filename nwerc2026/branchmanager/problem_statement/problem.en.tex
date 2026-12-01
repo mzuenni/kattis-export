@@ -1,0 +1,50 @@
+\problemname{Branch Manager}
+
+\newcommand{\name}{Bettina}
+
+\illustration{0.28}{tree}{
+  % Schlossgarten Karlsruhe \\
+  CC BY 2.0 by ikar.us on \href{https://commons.wikimedia.org/wiki/File:Karlsruhe\_Schloss\_See.jpg}{Wikimedia Commons}
+}
+\name{} is a gardener tending to the trees in Karlsruhe's palace garden.
+The tree she is currently working on is also a tree in the mathematical sense:
+it has $n$ nodes numbered $1$ to $n$, where node~$1$ is the point where the tree grows out of the ground.
+Every other node~$i$ ($2 \le i \le n$) grows from a branch that connects it downward to its parent node~$p_i$ ($1 \le p_i < i$).
+
+\name{} owns a pair of enchanted shears, which she uses to cut the branches of the tree.
+When she cuts the branch between node~$i$ and its parent~$p_i$, that branch and everything grown upwards from node $i$ fall to the ground.
+Then, two new subtrees immediately sprout from $p_i$, both identical to the fallen part of the tree.
+The fallen part is gone for good and no longer counts as part of the tree.
+See Figure~\ref{fig:cut} for an example.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figure}
+	\caption{
+    A single cutting operation, which is also an optimal solution to Sample Input 1.
+    The cut branch is shown as dashed and in red. The regrown copies are shaded in blue.
+  }
+  \label{fig:cut}
+\end{figure}
+
+\name{} wants her tree to be as lush as possible after making exactly $k$ cuts, each time choosing a new branch of the tree.
+She is allowed to cut branches that grew during previous cuts.
+Determine the maximum number of nodes the tree can have after the $k$ cuts.
+
+\begin{Input}
+  The input consists of:
+  \begin{itemize}
+      \item One line with two integers $n$ and $k$ ($2\le n\le 600$, $1\le k\le 600$), the number of nodes and the number of cuts.
+        The nodes are numbered from $1$ to $n$.
+      \item One line with $n-1$ integers $p_2,\dots,p_n$ ($1 \le p_i < i$), where $p_i$ is the parent of node $i$.
+  \end{itemize}
+\end{Input}
+
+\begin{Output}
+  Output the maximum possible number of nodes after $k$ cuts.
+
+  Your answer should have an absolute or relative error of at most $10^{-6}$.
+
+  Note that the answer can be very large, but it can be shown that it never exceeds $10^{200}$.
+  This fits in a C, C++, or Java \texttt{double}, a Python \texttt{float}, or a Kotlin \texttt{Double}.
+\end{Output}

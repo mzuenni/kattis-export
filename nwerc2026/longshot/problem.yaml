@@ -1,0 +1,19 @@
+name: Long Shot
+source: Northwestern Europe Regional Contest (NWERC) 2026
+license: cc by-sa
+
+# To change the time limit factors for problemtools/Kattis, use:
+# limits:
+# Time limit is 2*slowest accepted submission: (default: 5)
+#     time_multiplier: 2
+# Warning for submissions within 50% of time limit
+#     time_safety_margin: 1.5
+# uuid added by BAPCtools
+uuid: "8ee7605a-b819-8399-1b00-eeb6c14fe7f3"
+limits:
+  time_multiplier: 1.1
+  time_safety_margin: 1.3
+validation: default
+author: Yidi Zang
+source_url: https://2026.nwerc.eu
+validator_flags: float_tolerance 1e-6

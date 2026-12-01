@@ -1,0 +1,23 @@
+INT(0, 10^9, a) SPACE
+INT(0, 10^9, b) SPACE
+INT(1, 10^9, x) SPACE
+INT(1, 10^9, p) NEWLINE
+
+IF(a > 0)
+	SET(a=a-1)
+	SET(b=b+a/2)
+	SET(a=a%2)
+	SET(a=a+1)
+END
+
+SET(sol=0)
+REPI(aa, a+1)
+	SET(bb = (x - aa*p + 2*p-1) / (2*p))
+	SET(aaa = a - aa)
+	SET(bbb = (x - aaa*p + 2*p-1) / (2*p))
+	IF(bb + bbb <= b)
+		SET(sol=1)
+	END
+END
+ASSERT(sol==1)
+EOF

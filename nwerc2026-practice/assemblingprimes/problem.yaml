@@ -1,0 +1,12 @@
+# Specification: https://icpc.io/problem-package-format/spec/2025-09.html
+name: Assembling Primes
+uuid: 8ee7605a-13e6-827c-1116-e76b21f7a13b
+source: Northwestern Europe Regional Contest (NWERC) 2026 Test Session
+license: cc by-sa
+
+limits:
+  time_multiplier: 2.0
+  time_safety_margin: 1.5
+validation: custom
+author: Paul Wild
+source_url: https://2026.nwerc.eu

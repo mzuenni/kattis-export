@@ -1,0 +1,12 @@
+INT(3, 3*10^5, n) NEWLINE
+REPI(i, n, SPACE)
+    INT(1, n, p[i])
+END
+NEWLINE
+ASSERT(UNIQUE(p))
+REPI(i, n, SPACE)
+    INT(1, n, q[i])
+END
+NEWLINE
+ASSERT(UNIQUE(q))
+EOF

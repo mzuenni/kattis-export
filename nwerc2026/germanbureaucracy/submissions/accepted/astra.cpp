@@ -1,0 +1,27 @@
+#include <algorithm>
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+int main() {
+  ios::sync_with_stdio(false);
+  cin.tie(nullptr);
+  int h, w;
+  cin >> h >> w;
+  vector<string> a(h);
+  int count[4] = {};
+  auto color = [](int i, int j) { return 2 * (i % 2) + (i / 2 + j / 2) % 2; };
+  for (int i = 0; i < h; i++) {
+    cin >> a[i];
+    for (int j = 0; j < w; j++)
+      if (a[i][j] == '.')
+        count[color(i, j)]++;
+  }
+  int best = max_element(count, count + 4) - count;
+  for (int i = 0; i < h; i++) {
+    for (int j = 0; j < w; j++)
+      if (color(i, j) != best)
+        a[i][j] = '#';
+    cout << a[i] << '\n';
+  }
+}

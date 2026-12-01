@@ -1,0 +1,67 @@
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+using ll = int64_t;
+#define all(x) ::begin(x), ::end(x)
+#define debug(x...) [](auto&& ...y){ cerr << "["#x"]:"; ((cerr << ' ' << y), ...) << endl; }(x)
+
+constexpr int N = 251;
+constexpr int B = 85;
+const string NAME1 = "Alice", NAME2 = "Bob", NAME3 = "Carol";
+mt19937_64 rng(43);
+
+int main() {
+    cin.tie(0)->sync_with_stdio(0);
+
+    assert((N+B) % 6 == 0);
+    string pat1(B, '0'), pat2(B, '0');
+    vector<int> pat3(N);
+    for (int i=0; i<B; i++) pat1[i] += rng() & 1;
+    for (int i=0; i<B; i++) pat2[i] += rng() & 1;
+    for (int i=0; i<N; i++) pat3[i] = rng() & 1;
+
+    string name, s;
+    cin >> name >> s;
+    if (name == NAME1 || name == NAME2) {
+        s += '1';
+        while (ssize(s) < N) s += '0';
+        for (int i=0; i<N; i++) s[i] ^= pat3[i];
+        s = (name == NAME1 ? pat1 : pat2) + s;
+
+        int f = name == NAME1 ? 2 : 3;
+        string t(f*(N+B), '0');
+        for (int i=0; i<N+B; i++) t[f*i] = s[i];
+        string t2 = t;
+        rotate(t2.begin(), t2.begin() + f, t2.end());
+        cout << t + t2 << '\n';
+    } else if (name == NAME3) {
+        int n = 6 * (N+B);
+        string ans1, ans2;
+        for (int f : {2, 3}) {
+            for (int skip : {0, 1, 2}) {
+                if (f == 3 && skip == 2) continue;
+                for (int i=0; i<n; i++) {
+                    string t(N+B, '?');;
+                    for (int j=0; j < 2 * f * (N+B); j+=f) {
+                        if (j < f * (N+B)) {
+                            if (j/f % (5 - f) != skip) t[j/f] = s[(i+j) % n];
+                        } else {
+                            int tj = j - f * (N + B);
+                            if ((tj/f+1) % (5-f) == skip) t[(tj/f+1)%(N+B)] = s[(i+j) % n];
+                        }
+                    }
+                    if (t.substr(0, B) == pat1) ans1 = t.substr(B);
+                }
+            }
+            swap(ans1, ans2);
+            swap(pat1, pat2);
+        }
+        for (string t : {ans1, ans2}) {
+            if (t.empty()) continue;
+            for (int i=0; i<ssize(t); i++) t[i] ^= pat3[i];
+            while (t.back() == '0') t.pop_back();
+            t.pop_back();
+            cout << t << '\n';
+        }
+    } else assert(false);
+}

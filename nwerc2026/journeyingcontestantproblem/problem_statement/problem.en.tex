@@ -1,0 +1,66 @@
+\problemname{Journeying Contestant Problem}
+
+\newcommand{\maxnm}{2 \cdot 10^5}
+\newcommand{\maxw}{10^9}
+
+% TODO: add more fluff?
+% TODO: add some connection to the title
+
+You have arrived in beautiful Karlsruhe for NWERC and you cannot wait to explore the city.
+Unfortunately, your teammates do not quite share your enthusiasm.
+They would rather stay at the hotel and get some sleep before NWERC.
+
+After some negotiation, they agree to do one simple sightseeing trip.
+You will start at one attraction and walk to another one.
+Your teammates had one more condition: you must take the shortest available route.
+They will notice even the slightest detour.
+
+But perhaps there is still hope: can you find a route that \emph{just so happens} to pass by every attraction while
+still being a shortest route from one attraction to another?
+
+Find all starting attractions from which this devious plan can be executed.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.95\textwidth]{sample3}
+    \caption{Illustration of Sample Input 3.
+        There are two routes that visit every attraction on a shortest route:
+        the blue route follows $1 \to 2 \to 6 \to 3 \to 4 \to 5$ and takes $48$ minutes,
+        while the orange route follows $5 \to 4 \to 3 \to 1 \to 2 \to 6$ and takes $50$ minutes.
+        \\
+        \parbox[t]{\linewidth}{
+            \scriptsize
+            Photos from Wikimedia Commons:
+            1: \href{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}
+            by \href{https://commons.wikimedia.org/wiki/File:Botanischer_Garten,_Karlsruhe.jpg}{Stefan Tritsch};
+            2: \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}
+            by \href{https://commons.wikimedia.org/wiki/File:Schloss_Karlsruhe.jpg}{Flocci Nivis};
+            3: \href{https://commons.wikimedia.org/wiki/File:Karlsruher_Pyramide.JPG}{Public Domain by Martin D\"urrschnabel, enhanced by Sitacuisses};
+            4: \href{https://creativecommons.org/licenses/by/3.0/}{CC BY 3.0}
+            by \href{https://commons.wikimedia.org/wiki/File:Karlsruhe,_das_Naturkundemuseum.JPG}{Dguendel};
+            5: \href{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}
+            by \href{https://commons.wikimedia.org/wiki/File:Ailurus_fulgens_-_Karlsruhe_Zoo_01.jpg}{H. Zell};
+            6: \href{https://creativecommons.org/licenses/by-sa/3.0/de/}{CC BY-SA 3.0 DE}
+            by \href{https://commons.wikimedia.org/wiki/File:Polytechnikum_Karlsruhe.JPG}{G\"unter Josef Radig}.
+            Map: \copyright{} OpenStreetMap contributors,
+            \url{https://www.openstreetmap.org/copyright} (ODbL).
+        }
+    }
+    \label{fig:sample3}
+\end{figure}
+\vspace{-1em}
+
+\begin{Input}
+    The input consists of:
+    \begin{itemize}
+        \item One line with two integers $n$ and $m$ ($2\leq n, m \leq \maxnm$), the number of attractions and one-way connections.
+        \item $m$ lines, the $i$th of which contains three integers $u$, $v$, and $w$ ($1 \leq u, v \leq n$, $u \neq v$, $1 \leq w \leq \maxw$), describing a one-way connection from attraction $u$ to attraction $v$ taking $w$ minutes.
+    \end{itemize}
+    Between any two attractions, there is at most one direct connection in each direction.
+    Every attraction can be reached from every other attraction using one-way connections.
+\end{Input}
+
+\begin{Output}
+    Output the number of starting attractions from which some shortest route to some attraction visits every attraction.
+    Then, output all these starting attractions, in any order.
+\end{Output}

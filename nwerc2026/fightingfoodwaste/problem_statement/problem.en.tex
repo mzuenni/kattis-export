@@ -1,0 +1,48 @@
+\problemname{Fighting Food Waste}
+
+\newcommand{\Fmaxn}{2\cdot10^5}
+\newcommand{\Fmaxk}{2\cdot10^5}
+\newcommand{\Fmaxd}{10^6}
+
+After a big party, Feli is left with $n$ dishes that none of her guests managed to eat.
+The dishes are numbered from $1$ to $n$.
+Each dish has a \emph{remaining shelf life}, measured in days.
+Right after the party, dish $i$ has a remaining shelf life of $d_i$ days.
+A dish is edible as long as its remaining shelf life is nonnegative.
+To avoid wasting any food, Feli plans to eat one dish on each of the $n$ days following the party.
+She will not eat any spoiled food, though.
+
+Fortunately, Feli has a fridge that can store up to $k$ dishes at a time.
+When she puts a dish in the fridge, its remaining shelf life immediately doubles.
+Removing a dish from the fridge immediately halves its remaining shelf life.
+This may result in a non-integer remaining shelf life.
+Feli can put dishes in the fridge right after the party.
+
+On each of the $n$ days following the party, the remaining shelf life of each uneaten dish first decreases by $1$, whether or not it is in the fridge.
+After this, Feli can take dishes out of the fridge and put dishes in the fridge as she wishes, provided that the fridge never contains more than $k$ dishes.
+Finally, Feli must eat one edible dish that is not in the fridge.
+
+Determine whether it is possible for Feli to eat all leftovers before they spoil.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/illustration_sample1.pdf}
+\caption{A possible way to eat all leftovers in Sample 1.
+	Day 0 is the day of the party.
+	Each box shows the state before (left) and after (right) moving dishes in and out of the fridge.
+	Numbers to the right of the dishes show their remaining shelf lives in days.}
+\label{fig:illustration_sample1}
+\end{figure}
+
+\begin{Input}
+	The input consists of:
+	\begin{itemize}
+		\item One line with two integers $n$ and $k$ ($1\leq n\leq\Fmaxn$, $1\leq k\leq\Fmaxk$), the number of dishes and the capacity of the fridge.
+		\item One line with $n$ integers $d_1, \dots, d_n$ ($1\leq d_i\leq\Fmaxd$ for each $i$), where $d_i$ is the remaining shelf life of the $i$th dish right after the party.
+	\end{itemize}
+\end{Input}
+
+\begin{Output}
+	If it is possible for Feli to eat all leftovers before they spoil, output ``\texttt{possible}''.
+	Otherwise, output ``\texttt{impossible}''.
+\end{Output}
